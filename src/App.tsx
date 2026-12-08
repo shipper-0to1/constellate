@@ -119,7 +119,7 @@ export default function App() {
         await refresh()
         setToast(`Imported ${n} stars`)
       } catch {
-        setToast('Import failed — invalid file')
+        setToast('Import failed \u2014 invalid file')
       }
     }
     input.click()
@@ -128,7 +128,7 @@ export default function App() {
   if (!loaded) {
     return (
       <div className="h-full flex items-center justify-center text-[var(--muted)] text-sm">
-        Opening the sky…
+        Opening the sky\u2026
       </div>
     )
   }
@@ -177,7 +177,7 @@ export default function App() {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search the sky…"
+          placeholder="Search the sky\u2026"
           className="flex-1 min-w-[140px] max-w-xs rounded-lg bg-[var(--bg)] border border-[var(--border)] px-3 py-1.5 text-sm"
         />
         <select
@@ -287,10 +287,10 @@ export default function App() {
               <h3 className="font-medium">{selected.title}</h3>
             </div>
             <p className="text-xs text-[var(--muted)] mb-2">
-              {MOOD_META[selected.mood].label} · intensity {selected.intensity}
+              {MOOD_META[selected.mood].label} \u00b7 intensity {selected.intensity}
             </p>
             <p className="text-sm leading-relaxed whitespace-pre-wrap mb-4">
-              {selected.body || '—'}
+              {selected.body || '\u2014'}
             </p>
             <p className="text-[10px] text-[var(--muted)] mb-4">
               {new Date(selected.createdAt).toLocaleString()}
@@ -299,14 +299,14 @@ export default function App() {
               onClick={() => setEditing(selected)}
               className="text-xs text-[var(--accent)] hover:underline"
             >
-              Edit star →
+              Edit star \u2192
             </button>
           </aside>
         )}
       </main>
 
       <footer className="shrink-0 px-4 py-1.5 text-[10px] text-[var(--muted)] border-t border-[var(--border)] flex justify-between">
-        <span>All data stays on this device · IndexedDB</span>
+        <span>All data stays on this device \u00b7 IndexedDB</span>
         <span>Constellate</span>
       </footer>
 
