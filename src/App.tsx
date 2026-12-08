@@ -119,7 +119,7 @@ export default function App() {
         await refresh()
         setToast(`Imported ${n} stars`)
       } catch {
-        setToast('Import failed \u2014 invalid file')
+        setToast('Import failed - invalid file')
       }
     }
     input.click()
@@ -128,7 +128,7 @@ export default function App() {
   if (!loaded) {
     return (
       <div className="h-full flex items-center justify-center text-[var(--muted)] text-sm">
-        Opening the sky\u2026
+        Opening the sky...
       </div>
     )
   }
@@ -177,7 +177,7 @@ export default function App() {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search the sky\u2026"
+          placeholder="Search the sky..."
           className="flex-1 min-w-[140px] max-w-xs rounded-lg bg-[var(--bg)] border border-[var(--border)] px-3 py-1.5 text-sm"
         />
         <select
@@ -193,21 +193,9 @@ export default function App() {
           ))}
         </select>
         <div className="flex-1" />
-        <button
-          onClick={handleExport}
-          className="text-xs text-[var(--muted)] hover:text-white px-2 py-1"
-        >
-          Export
-        </button>
-        <button
-          onClick={handleImport}
-          className="text-xs text-[var(--muted)] hover:text-white px-2 py-1"
-        >
-          Import
-        </button>
-        <span className="text-[10px] text-[var(--muted)] tabular-nums">
-          {filtered.length}/{stars.length}
-        </span>
+        <button onClick={handleExport} className="text-xs text-[var(--muted)] hover:text-white px-2 py-1">Export</button>
+        <button onClick={handleImport} className="text-xs text-[var(--muted)] hover:text-white px-2 py-1">Import</button>
+        <span className="text-[10px] text-[var(--muted)] tabular-nums">{filtered.length}/{stars.length}</span>
       </div>
 
       <main className="flex-1 relative min-h-0 flex">
@@ -227,9 +215,7 @@ export default function App() {
             {filtered.length === 0 && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <p className="text-[var(--muted)] text-sm">
-                  {stars.length === 0
-                    ? 'Your sky is empty. Place a star.'
-                    : 'No stars match this filter.'}
+                  {stars.length === 0 ? 'Your sky is empty. Place a star.' : 'No stars match this filter.'}
                 </p>
               </div>
             )}
@@ -250,24 +236,15 @@ export default function App() {
                       className="w-full text-left rounded-xl border border-[var(--border)] bg-[var(--surface)]/80 hover:border-[var(--accent)]/40 px-4 py-3 transition animate-fade-in"
                     >
                       <div className="flex items-center gap-2 mb-1">
-                        <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0"
-                          style={{ background: MOOD_META[s.mood].color }}
-                        />
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: MOOD_META[s.mood].color }} />
                         <span className="font-medium text-sm">{s.title}</span>
-                        <span className="text-[10px] text-[var(--muted)] ml-auto">
-                          {new Date(s.createdAt).toLocaleDateString()}
-                        </span>
+                        <span className="text-[10px] text-[var(--muted)] ml-auto">{new Date(s.createdAt).toLocaleDateString()}</span>
                       </div>
                       {s.body && (
-                        <p className="text-xs text-[var(--muted)] line-clamp-2 pl-[18px]">
-                          {s.body}
-                        </p>
+                        <p className="text-xs text-[var(--muted)] line-clamp-2 pl-[18px]">{s.body}</p>
                       )}
                       {s.links.length > 0 && (
-                        <p className="text-[10px] text-[var(--accent)]/70 pl-[18px] mt-1">
-                          {s.links.length} link{s.links.length > 1 ? 's' : ''}
-                        </p>
+                        <p className="text-[10px] text-[var(--accent)]/70 pl-[18px] mt-1">{s.links.length} link{s.links.length > 1 ? 's' : ''}</p>
                       )}
                     </button>
                   </li>
@@ -280,33 +257,19 @@ export default function App() {
         {view === 'sky' && selected && editing === null && (
           <aside className="w-72 shrink-0 border-l border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur p-4 overflow-y-auto animate-fade-in hidden md:block">
             <div className="flex items-center gap-2 mb-3">
-              <span
-                className="w-3 h-3 rounded-full"
-                style={{ background: MOOD_META[selected.mood].color }}
-              />
+              <span className="w-3 h-3 rounded-full" style={{ background: MOOD_META[selected.mood].color }} />
               <h3 className="font-medium">{selected.title}</h3>
             </div>
-            <p className="text-xs text-[var(--muted)] mb-2">
-              {MOOD_META[selected.mood].label} \u00b7 intensity {selected.intensity}
-            </p>
-            <p className="text-sm leading-relaxed whitespace-pre-wrap mb-4">
-              {selected.body || '\u2014'}
-            </p>
-            <p className="text-[10px] text-[var(--muted)] mb-4">
-              {new Date(selected.createdAt).toLocaleString()}
-            </p>
-            <button
-              onClick={() => setEditing(selected)}
-              className="text-xs text-[var(--accent)] hover:underline"
-            >
-              Edit star \u2192
-            </button>
+            <p className="text-xs text-[var(--muted)] mb-2">{MOOD_META[selected.mood].label} - intensity {selected.intensity}</p>
+            <p className="text-sm leading-relaxed whitespace-pre-wrap mb-4">{selected.body || '-'}</p>
+            <p className="text-[10px] text-[var(--muted)] mb-4">{new Date(selected.createdAt).toLocaleString()}</p>
+            <button onClick={() => setEditing(selected)} className="text-xs text-[var(--accent)] hover:underline">Edit star -></button>
           </aside>
         )}
       </main>
 
       <footer className="shrink-0 px-4 py-1.5 text-[10px] text-[var(--muted)] border-t border-[var(--border)] flex justify-between">
-        <span>All data stays on this device \u00b7 IndexedDB</span>
+        <span>All data stays on this device - IndexedDB</span>
         <span>Constellate</span>
       </footer>
 
