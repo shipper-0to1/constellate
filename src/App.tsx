@@ -248,23 +248,24 @@ export default function App() {
                           className="w-2.5 h-2.5 rounded-full shrink-0"
                           style={{ background: MOOD_META[s.mood].color }}
                         />
-                        <span className="font-medium text-sm">
-                          {s.title}
-                        </span>
-                        <span className="text-[10px] text-[var(--muted)] ml-auto">
-                          {new Date(s.createdAt).toLocaleDateString()}
-                        </span>
+                        <span className="font-medium text-sm" children={s.title} />
+                        <span
+                          className="text-[10px] text-[var(--muted)] ml-auto"
+                          children={new Date(s.createdAt).toLocaleDateString()}
+                        />
                       </div>
-                      {s.body && (
-                        <p className="text-xs text-[var(--muted)] line-clamp-2 pl-[18px]">
-                          {s.body}
-                        </p>
-                      )}
-                      {s.links.length > 0 && (
-                        <p className="text-[10px] text-[var(--accent)]/70 pl-[18px] mt-1">
-                          {s.links.length} link{s.links.length > 1 ? 's' : ''}
-                        </p>
-                      )}
+                      {s.body ? (
+                        <p
+                          className="text-xs text-[var(--muted)] line-clamp-2 pl-[18px]"
+                          children={s.body}
+                        />
+                      ) : null}
+                      {s.links.length > 0 ? (
+                        <p
+                          className="text-[10px] text-[var(--accent)]/70 pl-[18px] mt-1"
+                          children={`${s.links.length} link${s.links.length > 1 ? 's' : ''}`}
+                        />
+                      ) : null}
                     </button>
                   </li>
                 ))}
@@ -273,26 +274,27 @@ export default function App() {
           </div>
         )}
 
-        {view === 'sky' && selected && editing === null && (
+        {view === 'sky' && selected && editing === null ? (
           <aside className="w-72 shrink-0 border-l border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur p-4 overflow-y-auto animate-fade-in hidden md:block">
             <div className="flex items-center gap-2 mb-3">
               <span
                 className="w-3 h-3 rounded-full"
                 style={{ background: MOOD_META[selected.mood].color }}
               />
-              <h3 className="font-medium">
-                {selected.title}
-              </h3>
+              <h3 className="font-medium" children={selected.title} />
             </div>
-            <p className="text-xs text-[var(--muted)] mb-2">
-              {MOOD_META[selected.mood].label} - intensity {selected.intensity}
-            </p>
-            <p className="text-sm leading-relaxed whitespace-pre-wrap mb-4">
-              {selected.body || '-'}
-            </p>
-            <p className="text-[10px] text-[var(--muted)] mb-4">
-              {new Date(selected.createdAt).toLocaleString()}
-            </p>
+            <p
+              className="text-xs text-[var(--muted)] mb-2"
+              children={`${MOOD_META[selected.mood].label} - intensity ${selected.intensity}`}
+            />
+            <p
+              className="text-sm leading-relaxed whitespace-pre-wrap mb-4"
+              children={selected.body || '-'}
+            />
+            <p
+              className="text-[10px] text-[var(--muted)] mb-4"
+              children={new Date(selected.createdAt).toLocaleString()}
+            />
             <button
               onClick={() => setEditing(selected)}
               className="text-xs text-[var(--accent)] hover:underline"
@@ -300,7 +302,7 @@ export default function App() {
               Edit star ->
             </button>
           </aside>
-        )}
+        ) : null}
       </main>
 
       <footer className="shrink-0 px-4 py-1.5 text-[10px] text-[var(--muted)] border-t border-[var(--border)] flex justify-between">
@@ -308,7 +310,7 @@ export default function App() {
         <span>Constellate</span>
       </footer>
 
-      {editing !== null && (
+      {editing !== null ? (
         <StarEditor
           star={editing === 'new' ? null : editing}
           allStars={stars}
@@ -318,13 +320,13 @@ export default function App() {
           onLink={handleLink}
           onUnlink={handleUnlink}
         />
-      )}
+      ) : null}
 
-      {toast && (
+      {toast ? (
         <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[var(--surface)] border border-[var(--border)] text-sm shadow-lg animate-fade-in">
           {toast}
         </div>
-      )}
+      ) : null}
     </div>
   )
 }
